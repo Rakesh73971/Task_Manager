@@ -1,14 +1,26 @@
-version: '3.8'
+version: "3.9"
 
 services:
   web:
-    build: .
-    command: python manage.py runserver 0.0.0.0:8000
-    volumes:
-      - .:/app
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: taskmanager_web
+
+    command: >
+      sh -c "
+      python manage.py migrate &&
+      gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3
+      "
+
     ports:
       - "8000:8000"
-    environment:
-      - DEBUG=True
-      - SECRET_KEY=docker-secret-key-123
-      - ALLOWED_HOSTS=127.0.0.1,localhost,0.0.0.0
+
+    env_file:
+      - .env
+
+    volumes:
+      - .:/app
+
+    restart: unless-stopped
