@@ -59,6 +59,24 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
+## Docker (Production-Ready)
+
+The project includes a secure, production-ready Docker configuration:
+- Runs as an unprivileged non-root user.
+- Uses `gunicorn` as the robust WSGI web server.
+- Uses `whitenoise` to serve static files.
+- Automatically applies database migrations and collects static files on startup via `entrypoint.sh`.
+
+```bash
+docker-compose up --build
+```
+
+The API will be available at:
+
+```text
+http://127.0.0.1:8000/
+```
+
 ## Authentication Endpoints
 
 Register:
