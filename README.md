@@ -65,7 +65,7 @@ The project includes a secure, production-ready Docker configuration:
 - Runs as an unprivileged non-root user.
 - Uses `gunicorn` as the robust WSGI web server.
 - Uses `whitenoise` to serve static files.
-- Automatically applies database migrations and collects static files on startup via `entrypoint.sh`.
+- Automatically applies database migrations and starts the application via Docker commands.
 
 ```bash
 docker-compose up --build
