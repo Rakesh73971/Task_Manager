@@ -169,5 +169,5 @@ Requests for another user's task return `404 Not Found` because non-admin users 
 ## Tests
 
 ```bash
-python manage.py test
+pytest
 ```
